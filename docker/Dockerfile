@@ -35,6 +35,15 @@ ARG REQUIREMENTS_FILE=requirements/lock/prod.txt
 RUN pip install --upgrade pip \
     && pip install -r "${REQUIREMENTS_FILE}"
 
+# Dashboard assets are compiled separately; Node stays out of the runtime image.
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS dashboard
+
+WORKDIR /build/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
 # ---------------------------------------------------------------------------
 # Stage 2 — runtime
 # ---------------------------------------------------------------------------
@@ -57,6 +66,7 @@ COPY --from=builder /opt/venv /opt/venv
 WORKDIR /app
 
 COPY . .
+COPY --from=dashboard /build/static/dashboard/ /app/static/dashboard/
 COPY --chmod=755 docker/entrypoint.sh /app/docker/entrypoint.sh
 
 # The application user owns no path it should not be able to rewrite. Static

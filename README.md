@@ -6,6 +6,28 @@ contribution groups, daily collectors, cooperatives, associations, and savings g
 **Backend:** Python 3.12+ · Django · Django REST Framework · PostgreSQL · Redis ·
 Celery · Docker
 
+**Web dashboard:** React · Vite
+
+## Group dashboard
+
+The dashboard at `/app/` lets you sign in, open **My Groups**, and view a group's
+details, members, and roles according to your permissions.
+
+For local development, start the [Django development stack](docs/12_DEPLOYMENT_PLAN.md#3-local-development-40)
+with JWT signing keys configured. With Node.js 22.12 or later installed, run:
+
+```sh
+npm ci --prefix frontend
+npm run dev --prefix frontend
+```
+
+Open [http://localhost:5173/app/](http://localhost:5173/app/). Vite forwards API
+requests to Django on port 8000. Sign in with a verified IHWEZA account that
+belongs to a group. See [local registration and signing setup](docs/AUTHENTICATION.md).
+The production Docker build bundles the dashboard. For the bind-mounted
+development stack, run `npm run build --prefix frontend` to open the built
+dashboard directly on Django at [http://localhost:8000/app/](http://localhost:8000/app/).
+
 ## Status
 
 **Resume work here:** [Project handover — completed work, remaining tasks and next

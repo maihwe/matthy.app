@@ -14,9 +14,13 @@ env/
 db.sqlite3
 db.sqlite3-journal
 /staticfiles/
+/static/dashboard/
 /media/
 *.pot
 *.mo
+
+# Dashboard dependencies
+/frontend/node_modules/
 
 # Environment & secrets
 .env

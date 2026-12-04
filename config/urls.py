@@ -16,6 +16,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from apps.groups import views as group_views
 from config import branding
+from config.dashboard import dashboard
 from config.health import liveness, readiness
 
 admin.site.site_header = f"{branding.BRAND_NAME} administration"
@@ -67,6 +68,8 @@ api_v1_patterns: list[URLPattern | URLResolver] = [
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("app/", dashboard, name="dashboard"),
+    path("app/groups/<uuid:public_id>/", dashboard, name="dashboard-group"),
     # Health is unversioned and unauthenticated on purpose: a load balancer
     # must be able to reach it without credentials (12 §6).
     path("health/live/", liveness, name="health-live"),
